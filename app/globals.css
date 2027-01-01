@@ -15,100 +15,53 @@
 
 body {
     background: #010103;
+    color: #ffffff;
     font-family: 'General Sans', sans-serif;
 }
 
 @layer base {
-    :root {
-
-        --text: #665a47;
-        --background: #f2f2f2;
-        --primary: #c83514;
-        --secondary: #7b5b28;
-        --accent: #d3870d;
-
-
-        /* NEW COLORS */
-
-        --lightbg: #e5e9f0;
+    :root,
+    .dark {
+        /* Brand palette */
+        --text: #ffffff;
+        --lightbg: #E4ECFF;
         --accent-blue: #00fcfe;
-        --blackk: #1b1f23;
-        --darkbg: #2b2f36;
-        --grayAccent: #4d576a;
+        --blackk: #0E0E10;
+        --darkbg: #1C1C21;
+        --grayAccent: #AFB0B6;
 
-        /* NEW COLORS */
+        /* Brand colors exposed to Tailwind */
+        --background: #010103;
+        --primary: #00fcfe;
+        --secondary: #7dd3fc;
+        --accent: #00fcfe;
 
+        /* Surface + UI tokens */
+        --foreground: 0 0% 100%;
 
+        --card: 240 7% 6%;
+        --card-foreground: 0 0% 100%;
 
-        --background: 0 0% 100%;
-        --foreground: 240 10% 3.9%;
+        --popover: 240 7% 6%;
+        --popover-foreground: 0 0% 100%;
 
-        --card: 0 0% 100%;
-        --card-foreground: 240 10% 3.9%;
+        --primary-foreground: 0 0% 0%;
 
-        --popover: 0 0% 100%;
-        --popover-foreground: 240 10% 3.9%;
+        --secondary-foreground: 0 0% 100%;
 
-        --primary: 240 5.9% 10%;
-        --primary-foreground: 0 0% 98%;
+        --muted: 240 8% 12%;
+        --muted-foreground: 240 5% 68%;
 
-        --secondary: 240 4.8% 95.9%;
-        --secondary-foreground: 240 5.9% 10%;
+        --accent-foreground: 0 0% 0%;
 
-        --muted: 240 4.8% 95.9%;
-        --muted-foreground: 240 3.8% 46.1%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 100%;
 
-        --accent: 240 4.8% 95.9%;
-        --accent-foreground: 240 5.9% 10%;
-
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-
-        --border: 240 5.9% 90%;
-        --input: 240 5.9% 90%;
-        --ring: 240 10% 3.9%;
+        --border: 240 8% 12%;
+        --input: 240 8% 12%;
+        --ring: 180 100% 50%;
 
         --radius: 0.5rem;
-    }
-
-    .dark {
-
-        /* --text: #b8ac99; */
-        --text: #ffffff;
-        --background: #0d0d0d;
-        --primary: #eb5837;
-        --secondary: #d7b784;
-        --secondary: #d7b784;
-        --accent: #f2a62c;
-
-
-        /* --background: 240 10% 3.9%; */
-        --foreground: 0 0% 98%;
-
-        --card: 240 10% 3.9%;
-        --card-foreground: 0 0% 98%;
-
-        --popover: 240 10% 3.9%;
-        --popover-foreground: 0 0% 98%;
-
-        /* --primary: 0 0% 98%; */
-        --primary-foreground: 240 5.9% 10%;
-
-        /* --secondary: 240 3.7% 15.9%; */
-        --secondary-foreground: 0 0% 98%;
-
-        --muted: 240 3.7% 15.9%;
-        --muted-foreground: 240 5% 64.9%;
-
-        /* --accent: 240 3.7% 15.9%; */
-        /* --accent-foreground: 0 0% 98%; */
-
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-
-        --border: 240 3.7% 15.9%;
-        --input: 240 3.7% 15.9%;
-        --ring: 240 4.9% 83.9%;
     }
 }
 
@@ -125,13 +78,13 @@ body {
         width: 24px;
         aspect-ratio: 1;
         /* background: black; */
-        background-image: radial-gradient(circle at 100% 100%, transparent 24px, black 24px);
+        background-image: radial-gradient(circle at 100% 100%, transparent 24px, #010103 24px);
     }
 
 
     /* Header custom css */
     .roundedButton {
-        @apply border cursor-pointer relative flex items-center justify-center px-[60px] py-[15px] rounded-[3em] border-solid border-[#888888];
+        @apply border cursor-pointer relative flex items-center justify-center px-[60px] py-[15px] rounded-[3em] border-solid border-white/20;
     }
 
     .roundedButton p {
@@ -150,7 +103,7 @@ body {
     }
 
     .black-gradient {
-        background: linear-gradient(90deg, #161a31 0%, #06091f 100%);
+        background: linear-gradient(90deg, #0E0E10 0%, #010103 100%);
     }
 
     /* Special Utilities */
@@ -179,7 +132,7 @@ body {
     }
 
     .text-gray_gradient {
-        @apply bg-gradient-to-r from-[#BEC1CF] from-60% via-[#D5D8EA] via-60% to-[#D5D8EA] to-100% bg-clip-text text-transparent;
+        @apply bg-gradient-to-r from-white-600 from-60% via-white-600 via-60% to-white-700 to-100% bg-clip-text text-transparent;
     }
 
     /* button component */
@@ -202,7 +155,7 @@ body {
 
     /* about section */
     .grid-container {
-        @apply w-full h-full border border-black-300 bg-black-200 rounded-lg sm:p-7 p-4 flex flex-col gap-5;
+        @apply w-full h-full border border-white/10 bg-black-200 rounded-lg sm:p-7 p-4 flex flex-col gap-5;
     }
 
     .grid-headtext {
@@ -210,7 +163,7 @@ body {
     }
 
     .grid-subtext {
-        @apply text-[#afb0b6] text-base font-generalsans;
+        @apply text-white-600 text-base font-generalsans;
     }
 
     .copy-container {
@@ -232,7 +185,7 @@ body {
     }
 
     .client-review {
-        @apply rounded-lg md:p-10 p-5 col-span-1 bg-black-300 bg-opacity-50;
+        @apply rounded-lg md:p-10 p-5 col-span-1 bg-black-200;
     }
 
     .client-content {
@@ -245,11 +198,11 @@ body {
     }
 
     .work-canvas {
-        @apply col-span-1 rounded-lg bg-black-200 border border-black-300;
+        @apply col-span-1 rounded-lg bg-black-200 border border-white/10;
     }
 
     .work-content {
-        @apply col-span-2 rounded-lg bg-black-200 border border-black-300;
+        @apply col-span-2 rounded-lg bg-black-200 border border-white/10;
     }
 
     .work-content_container {
@@ -274,8 +227,7 @@ body {
     }
 
     .field-input {
-        @apply w-full bg-white px-5 py-2 min-h-14 rounded-lg placeholder:text-gray-600 text-lg text-gray-600 shadow-black-200 shadow-2xl focus:outline-none;
-        /* @apply w-full bg-black-300 px-5 py-2 min-h-14 rounded-lg placeholder:text-white-500 text-lg text-white-800 shadow-black-200 shadow-2xl focus:outline-none; */
+        @apply w-full bg-black-200 border border-white/10 px-5 py-2 min-h-14 rounded-lg placeholder:text-white-500 text-lg text-white shadow-black-200 shadow-2xl focus:outline-none focus:border-accent-blue/50;
     }
 
     .field-btn {
@@ -288,7 +240,7 @@ body {
 
     /*  footer */
     .social-icon {
-        @apply w-12 h-12 rounded-full flex justify-center transition-all duration-300 text-white items-center bg-black-300 hover:bg-accent-blue border border-black-200 hover:border-accent-blue;
+        @apply w-12 h-12 rounded-full flex justify-center transition-all duration-300 text-white items-center bg-black-300 hover:bg-accent-blue border border-white/10 hover:border-accent-blue;
     }
 }
 

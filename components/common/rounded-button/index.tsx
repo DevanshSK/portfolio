@@ -9,7 +9,7 @@ type Props = {
     [key: string]: any;
 }
 
-const RoundedButton = ({ children, backgroundColor = "#eb5837", ...attributes }: Props) => {
+const RoundedButton = ({ children, backgroundColor = "#00fcfe", ...attributes }: Props) => {
     const circle = useRef<HTMLDivElement>(null);
     const timeline = useRef<gsap.core.Timeline | null>(null);
     let timeoutId: NodeJS.Timeout | null = null;
@@ -34,7 +34,7 @@ const RoundedButton = ({ children, backgroundColor = "#eb5837", ...attributes }:
 
     return (
         <Magnetic>
-            <div className='roundedButton rounded-[3em] border-[1px] border-[#888888] cursor-pointer relative flex items-center justify-center px-[60px] py-4'
+            <div className='roundedButton rounded-[3em] border-[1px] border-white/20 cursor-pointer relative flex items-center justify-center px-[60px] py-4'
                 style={{
                     overflow: "hidden"
                 }}
