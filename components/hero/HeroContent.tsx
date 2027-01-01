@@ -14,7 +14,7 @@ const HeroContent = () => {
 
     return (
         <>
-            <div className='bg-black z-0 min-h-[60%] sm:min-h-[50%] w-[80%] sm:w-[60%] rounded-tr-3xl md:w-[65%] lg:w-[750px] md:max-w-[750px] absolute bottom-0 left-0 p-8 px-0 sm:px-5 pr-0 '>
+            <div className='bg-black-100 z-0 min-h-[60%] sm:min-h-[50%] w-[80%] sm:w-[60%] rounded-tr-3xl md:w-[65%] lg:w-[750px] md:max-w-[750px] absolute bottom-0 left-0 p-8 px-0 sm:px-5 pr-0 '>
                 <div className="hero-wrapper flex flex-col gap-7">
 
                     <div className="hero-text flex flex-col justify-center lg:text-[60px] text-[30px] font-semibold relative z-10 pointer-events-none">
@@ -31,7 +31,7 @@ const HeroContent = () => {
                                             <img
                                                 src={word.imgPath}
                                                 alt='person'
-                                                className='xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-[#d9ecff]'
+                                                className='xl:size-12 md:size-10 size-7 md:p-2 p-1 rounded-full bg-blue-100'
                                             />
                                             <span>{word.text}</span>
                                         </span>
@@ -44,7 +44,7 @@ const HeroContent = () => {
                         {/* <h2>that Deliver Results</h2> */}
                     </div>
 
-                    <p className="text-white-50 md:text-xl relative z-10 pointer-events-none mr-5">
+                    <p className="text-white-600 md:text-xl relative z-10 pointer-events-none mr-5">
                         {/* {"Hi, I'm Devansh. I build exceptional web experiences that perform as good as they look."} */}
                         {/* {"Your vision, my expertise. React specialist making digital products that matter."} */}
                         {"Your vision, my expertise. Developer by trade, problem-solver by nature. Building digital products that matter."}

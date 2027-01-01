@@ -32,7 +32,7 @@ import {
         ref={targetRef}
         className="h-[1000vh] bg-neutral-50 text-neutral-950 z-[1]"
       >
-        <div className="sticky top-1/2 flex h-[50vh] items-center overflow-hidden bg-red-200">
+        <div className="sticky top-1/2 flex h-[50vh] items-center overflow-hidden bg-black-100">
           <motion.p
             style={{ skewX, x }}
             className="origin-bottom-left whitespace-nowrap text-5xl font-black uppercase leading-[0.85] md:text-7xl md:leading-[0.85]"

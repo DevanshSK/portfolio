@@ -1,7 +1,7 @@
 const Footer = () => {
   return (
-    <footer className="c-space bg-red-300 pt-3 pb-3 border-t border-black-300 flex justify-between items-center flex-wrap gap-5">
-      <p className="text-white-500">© 2024 Devansh Singh Kushwah. All rights reserved.</p>
+    <footer className="c-space bg-black-100 pt-3 pb-3 border-t border-white/10 flex justify-between items-center flex-wrap gap-5">
+      <p className="text-white-600">© 2024 Devansh Singh Kushwah. All rights reserved.</p>
 
       <div className="flex gap-3">
         <div className="social-icon">

@@ -76,11 +76,11 @@ const Projects = () => {
                                     href={"https://dev-api.musclemechanics.fitness/store/download/"}
                                     target="_blank"
                                 >
-                                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold">
+                                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white transition-colors duration-300 hover:text-accent-blue">
                                         {"MuscleMechanics: A Biomechanics-Driven Fitness & Coaching Platform"}
                                     </h2>
                                 </Link>
-                                <p className="text-white-50 md:text-xl">
+                                <p className="text-white-600 md:text-xl">
                                     Biomechanics-driven fitness platform with an offline-first React Native app, 3D muscle viewer, and coach dashboard.
                                 </p>
                             </div>
@@ -88,7 +88,7 @@ const Projects = () => {
 
                         <div className="project-list-wrapper flex md:flex-row flex-col xl:flex-col gap-10 xl:w-[40%] overflow-hidden">
                             <div className="project" ref={intervuRef}>
-                                <div className="image-wrapper w-full aspect-[16/10] relative rounded-xl xl:px-5 2xl:px-12 py-0 bg-[#b8dfaa]">
+                                <div className="image-wrapper w-full aspect-[16/10] relative rounded-xl border border-white/10 bg-black-200 xl:px-5 2xl:px-12 py-0">
                                     <img
                                         className="w-full h-full object-contain rounded-xl"
                                         src="/images/intervu-mockup.png"
@@ -96,12 +96,12 @@ const Projects = () => {
                                     />
                                 </div>
                                 <Link href={"https://github.com/DevanshSK/InterVu"} target="_blank">
-                                    <h2 className="text-lg md:text-xl lg:text-2xl font-semibold mt-5">InterVu - Conducting Interviews Made Simple</h2>
+                                    <h2 className="text-lg md:text-xl lg:text-2xl font-semibold mt-5 text-white transition-colors duration-300 hover:text-accent-blue">InterVu - Conducting Interviews Made Simple</h2>
                                 </Link>
                             </div>
 
                             <div className="project" ref={addLearnRef}>
-                                <div className="image-wrapper w-full aspect-[16/10] relative rounded-xl xl:px-5 2xl:px-12 py-0 bg-[#FFEFDB]">
+                                <div className="image-wrapper w-full aspect-[16/10] relative rounded-xl border border-white/10 bg-black-200 xl:px-5 2xl:px-12 py-0">
                                     <img
                                         className="w-full h-full object-contain rounded-xl"
                                         src="/images/add-learn-mockup.png"
@@ -109,7 +109,7 @@ const Projects = () => {
                                     />
                                 </div>
                                 <Link href={"https://github.com/DevanshSK/add-learn"} target="_blank">
-                                    <h2 className="text-lg md:text-xl lg:text-2xl font-semibold mt-5">ADD Learn - An Online E-Learning Platform</h2>
+                                    <h2 className="text-lg md:text-xl lg:text-2xl font-semibold mt-5 text-white transition-colors duration-300 hover:text-accent-blue">ADD Learn - An Online E-Learning Platform</h2>
                                 </Link>
                             </div>
                         </div>

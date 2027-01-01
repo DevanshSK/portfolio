@@ -5,6 +5,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Silk from "../common/backgrounds/Silk";
+import SpecularButton from "../common/SpecularButton/SpecularButton";
+import { useLiquidGlass } from "../common/liquid-glass/useLiquidGlass";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import {
@@ -28,7 +30,7 @@ interface FormType {
 }
 
 const inputClass =
-    "w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder:text-white/25 outline-none transition-all duration-300 focus:border-accent-blue/50 focus:bg-black/60 focus:ring-4 focus:ring-accent-blue/10 sm:rounded-xl sm:px-4 sm:py-3 sm:text-[15px]";
+    "w-full rounded-lg border border-white/10 bg-black-100/60 px-3 py-2 text-sm text-white placeholder:text-white/25 outline-none transition-all duration-300 focus:border-accent-blue/50 focus:bg-black-100/80 focus:ring-4 focus:ring-accent-blue/10 sm:rounded-xl sm:px-4 sm:py-3 sm:text-[15px]";
 
 const socials = [
     { name: "GitHub", href: "https://github.com/DevanshSK", icon: Github },
@@ -40,6 +42,10 @@ const Contact = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const cardRef = useRef<HTMLDivElement>(null);
     const formRef = useRef<HTMLFormElement>(null);
+    const badgeGlassRootRef = useRef<HTMLSpanElement>(null);
+    const badgeGlassRef = useRef<HTMLSpanElement>(null);
+    const emailGlassRootRef = useRef<HTMLDivElement>(null);
+    const emailGlassRef = useRef<HTMLButtonElement>(null);
     const [loading, setLoading] = useState<boolean>(false);
     const [isCopied, setIsCopied] = useState<boolean>(false);
     const [form, setForm] = useState<FormType>({
@@ -51,6 +57,50 @@ const Contact = () => {
     const handleChange = ({ target: { name, value } }: { target: { name: string; value: string } }) => {
         setForm({ ...form, [name]: value });
     };
+
+    useLiquidGlass(badgeGlassRootRef, [
+        {
+            ref: badgeGlassRef,
+            config: {
+                cornerRadius: 999,
+                zRadius: 6,
+                blurAmount: 0.25,
+                refraction: 0.5,
+                chromAberration: 0.04,
+                edgeHighlight: 0.3,
+                specular: 0.35,
+                fresnel: 1,
+                opacity: 0.95,
+                saturation: 0.15,
+                tintStrength: 0.12,
+                brightness: 0,
+                shadowOpacity: 0.1,
+                shadowSpread: 3,
+            },
+        },
+    ]);
+
+    useLiquidGlass(emailGlassRootRef, [
+        {
+            ref: emailGlassRef,
+            config: {
+                cornerRadius: 16,
+                zRadius: 12,
+                blurAmount: 0.15,
+                refraction: 0.45,
+                chromAberration: 0.03,
+                edgeHighlight: 0.28,
+                specular: 0.3,
+                fresnel: 1,
+                opacity: 0.96,
+                saturation: 0.15,
+                tintStrength: 0.1,
+                brightness: 0,
+                shadowOpacity: 0.16,
+                shadowSpread: 5,
+            },
+        },
+    ]);
 
     const handleCopyEmail = async () => {
         try {
@@ -153,23 +203,34 @@ const Contact = () => {
                 <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-3 py-3 sm:px-5 sm:py-5 md:px-20 lg:py-28 xl:py-16">
                     <div
                         ref={cardRef}
-                        className="relative flex h-full flex-col rounded-2xl border border-white/10 bg-[#06070a]/85 p-3.5 shadow-2xl shadow-black/40 backdrop-blur-2xl sm:rounded-[2rem] sm:p-8 lg:block lg:h-auto lg:p-10 [@media(max-height:620px)_and_(max-width:1023px)]:p-3"
+                        className="relative flex h-full flex-col rounded-2xl border border-white/10 bg-black-200/90 p-3.5 shadow-2xl shadow-black/40 backdrop-blur-2xl sm:rounded-[2rem] sm:p-8 lg:block lg:h-auto lg:p-10 [@media(max-height:620px)_and_(max-width:1023px)]:p-3"
                     >
                         <div className="grid flex-1 grid-cols-1 content-center items-start gap-3 sm:gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
 
                             {/* Left: Intro + contact details */}
                             <div className="flex flex-col items-start">
-                                <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium tracking-wide text-white/70 sm:px-4 sm:py-2 sm:text-sm">
-                                    <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
-                                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-blue opacity-75" />
-                                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-blue sm:h-2 sm:w-2" />
+                                <span ref={badgeGlassRootRef} className="relative inline-flex">
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute inset-0 overflow-hidden rounded-full border border-white/10 bg-[linear-gradient(120deg,#0d2f33_0%,#0a1114_50%,#0f3036_100%)]"
+                                    >
+                                        <span className="absolute -left-1 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-accent-blue/30 blur-md" />
                                     </span>
-                                    Available for new projects
+                                    <span
+                                        ref={badgeGlassRef}
+                                        className="relative isolate inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium tracking-wide text-white/90 sm:px-4 sm:py-2 sm:text-sm"
+                                    >
+                                        <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
+                                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-blue opacity-75" />
+                                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-blue sm:h-2 sm:w-2" />
+                                        </span>
+                                        Available for new projects
+                                    </span>
                                 </span>
 
                                 <h1 className="mt-2.5 text-[28px] font-semibold leading-[1.08] tracking-tight sm:mt-6 sm:text-5xl xl:text-6xl">
                                     Let&apos;s build
-                                    <span className="block bg-gradient-to-r from-accent-blue via-[#7dd3fc] to-white bg-clip-text pb-1.5 text-transparent sm:pb-2">
+                                    <span className="block bg-gradient-to-r from-accent-blue via-sky-300 to-white bg-clip-text pb-1.5 text-transparent sm:pb-2">
                                         something great.
                                     </span>
                                 </h1>
@@ -178,31 +239,41 @@ const Contact = () => {
                                     Have an idea? Let&apos;s make it happen.
                                 </p>
 
-                                <button
-                                    type="button"
-                                    onClick={handleCopyEmail}
-                                    aria-label="Copy email address"
-                                    className="group mt-2.5 flex w-full max-w-sm items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-left backdrop-blur transition-all duration-300 hover:border-accent-blue/40 hover:bg-white/[0.06] sm:mt-6 sm:gap-4 sm:rounded-2xl sm:px-4 sm:py-3.5"
-                                >
-                                    <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-blue/10 text-accent-blue transition-colors duration-300 group-hover:bg-accent-blue group-hover:text-black sm:h-10 sm:w-10 sm:rounded-xl">
-                                            <Mail className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
-                                        </span>
-                                        <span className="min-w-0">
-                                            <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-white/40 sm:text-[11px]">
-                                                Email me at
+                                <div ref={emailGlassRootRef} className="relative mt-2.5 w-full max-w-sm sm:mt-6">
+                                    <div
+                                        aria-hidden="true"
+                                        className="absolute inset-0 overflow-hidden rounded-xl border border-white/10 bg-[linear-gradient(115deg,#0e2f33_0%,#0a1114_45%,#0d2a2f_75%,#081012_100%)] sm:rounded-2xl"
+                                    >
+                                        <div className="absolute -left-4 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full bg-accent-blue/25 blur-lg" />
+                                        <div className="absolute right-6 top-0 h-8 w-8 rounded-full bg-sky-300/20 blur-lg" />
+                                    </div>
+                                    <button
+                                        ref={emailGlassRef}
+                                        type="button"
+                                        onClick={handleCopyEmail}
+                                        aria-label="Copy email address"
+                                        className="group relative isolate flex w-full items-center justify-between gap-3 rounded-xl px-3 py-1.5 text-left sm:gap-4 sm:rounded-2xl sm:px-4 sm:py-3.5"
+                                    >
+                                        <span className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-blue/10 text-accent-blue transition-colors duration-300 group-hover:bg-accent-blue group-hover:text-black-100 sm:h-10 sm:w-10 sm:rounded-xl">
+                                                <Mail className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
                                             </span>
-                                            <span className="block truncate text-xs font-medium text-white/90 sm:text-base">
-                                                work.devanshsk@gmail.com
+                                            <span className="min-w-0">
+                                                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-white/50 sm:text-[11px]">
+                                                    Email me at
+                                                </span>
+                                                <span className="block truncate text-xs font-medium text-white/90 sm:text-base">
+                                                    work.devanshsk@gmail.com
+                                                </span>
                                             </span>
                                         </span>
-                                    </span>
-                                    {isCopied ? (
-                                        <Check className="h-3.5 w-3.5 shrink-0 text-accent-blue sm:h-4 sm:w-4" />
-                                    ) : (
-                                        <Copy className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors group-hover:text-accent-blue sm:h-4 sm:w-4" />
-                                    )}
-                                </button>
+                                        {isCopied ? (
+                                            <Check className="h-3.5 w-3.5 shrink-0 text-accent-blue sm:h-4 sm:w-4" />
+                                        ) : (
+                                            <Copy className="h-3.5 w-3.5 shrink-0 text-white/50 transition-colors group-hover:text-accent-blue sm:h-4 sm:w-4" />
+                                        )}
+                                    </button>
+                                </div>
 
                                 <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3 [@media(max-height:620px)_and_(max-width:1023px)]:hidden">
                                     {socials.map(({ name, href, icon: Icon }) => (
@@ -290,10 +361,24 @@ const Contact = () => {
                                             />
                                         </label>
 
-                                        <button
-                                            className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-blue px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-black transition-all duration-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-xl sm:px-6 sm:py-3.5 sm:text-base"
+                                        <SpecularButton
                                             type="submit"
                                             disabled={loading}
+                                            size="md"
+                                            radius={12}
+                                            tint="#00fcfe"
+                                            tintOpacity={0.9}
+                                            blur={8}
+                                            textColor="#010103"
+                                            lineColor="#E4ECFF"
+                                            baseColor="#0f5f63"
+                                            intensity={1}
+                                            idleIntensity={0.4}
+                                            shineSize={12}
+                                            shineFade={30}
+                                            thickness={1.2}
+                                            glow={0.85}
+                                            className="group w-full !py-2.5 !text-xs font-semibold uppercase tracking-wide disabled:cursor-not-allowed sm:!py-3.5 sm:!text-base"
                                         >
                                             {loading ? (
                                                 <>
@@ -306,7 +391,7 @@ const Contact = () => {
                                                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-5 sm:w-5" />
                                                 </>
                                             )}
-                                        </button>
+                                        </SpecularButton>
                                     </form>
                                 </div>
                             </div>

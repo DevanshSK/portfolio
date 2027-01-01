@@ -40,8 +40,8 @@ const Button = ({ text, className, id, onClick }: Props) => {
             }}
             className={`${className ?? ""} cta-wrapper relative z-20 cursor-pointer`} // Add base + extra class names
         >
-            <div className="cta-button px-4 py-4 rounded-lg bg-[#282732] flex justify-center items-center relative cursor-pointer overflow-hidden group">
-                <div className="bg-circle absolute -right-10 origin-center top-1/2 -translate-y-1/2 w-[120%] h-[120%] group-hover:size-10 group-hover:bg-accent-blue group-hover:right-10 rounded-full bg-[#d9ecff] transition-all duration-500" />
+            <div className="cta-button px-4 py-4 rounded-lg border border-white/10 bg-black-200 flex justify-center items-center relative cursor-pointer overflow-hidden group">
+                <div className="bg-circle absolute -right-10 origin-center top-1/2 -translate-y-1/2 w-[120%] h-[120%] group-hover:size-10 group-hover:bg-accent-blue group-hover:right-10 rounded-full bg-blue-100 transition-all duration-500" />
                 <p className="text uppercase md:text-lg text-black transition-all duration-500 group-hover:text-accent-blue group-hover:-translate-x-5 xl:translate-x-0 -translate-x-5">{text}</p>
                 <div className="arrow-wrapper group-hover:bg-accent-blue transition-all duration-500 size-10 rounded-full absolute right-10 top-1/2 -translate-y-1/2 flex justify-center items-center overflow-hidden">
                     <img src="/images/arrow-down.svg" alt="arrow" className='size-5 xl:-translate-y-32 translate-y-0 animate-bounce group-hover:translate-y-0 transition-all duration-500' />

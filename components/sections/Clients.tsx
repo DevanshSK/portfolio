@@ -28,7 +28,7 @@ const ReviewCard = ({ avatar, name, rating, review }: ReviewCardProps) => (
                     {Array.from({ length: 5 }).map((_, i) => (
                         <Star
                             key={i}
-                            className={`w-4 h-4 ${i < rating ? "text-yellow-400 fill-yellow-400" : "text-muted-foreground"}`}
+                            className={`w-4 h-4 ${i < rating ? "text-accent-blue fill-accent-blue" : "text-muted-foreground"}`}
                         />
                     ))}
                 </div>
@@ -115,7 +115,9 @@ const Clients = () => {
                 {clientReviews.map((item) => (
                     <GlareHover
                         key={`review-${item.id}`}
-                        glareColor="#ffffff"
+                        background="#0E0E10"
+                        borderColor="rgba(255, 255, 255, 0.1)"
+                        glareColor="#E4ECFF"
                         glareOpacity={0.3}
                         glareAngle={-30}
                         glareSize={300}
@@ -139,18 +141,15 @@ const Clients = () => {
                                     </div>
                                     <div className="flex flex-col">
                                         <p className="font-semibold text-white-800">{item.name}</p>
-                                        <p className="text-white-500 md:text-base text-sm font-light">{item.position}</p>
+                                        <p className="text-white-600 md:text-base text-sm font-light">{item.position}</p>
                                     </div>
                                 </div>
 
                                 <div className="flex self-end items-center gap-2">
                                     {Array.from({ length: 5 }).map((_, index) => (
-                                        <Image
+                                        <Star
                                             key={index}
-                                            src="/assets/star.png"
-                                            alt="star"
-                                            width={20}
-                                            height={20}
+                                            className="h-5 w-5 fill-accent-blue text-accent-blue"
                                         />
                                     ))}
                                 </div>
